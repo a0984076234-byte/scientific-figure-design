@@ -103,8 +103,24 @@ The figures are blurred to limit disclosure of unpublished technical details and
 
 ![Two training branches with arrows tracing comparisons and updates](examples/gallery/training-workflow.png)
 
+<p align="center">
+  <img src="examples/gallery/figure-05.png" width="49%" alt="Paper figure preview 5">
+  <img src="examples/gallery/figure-06.png" width="48%" alt="Paper figure preview 6">
+</p>
+
+<p align="center">
+  <img src="examples/gallery/figure-07.png" width="44%" alt="Paper figure preview 7">
+  <img src="examples/gallery/figure-08.png" width="53%" alt="Paper figure preview 8">
+</p>
+
+<p align="center">
+  <img src="examples/gallery/figure-09.png" width="24%" alt="Paper figure preview 9">
+  <img src="examples/gallery/figure-10.png" width="32%" alt="Paper figure preview 10">
+  <img src="examples/gallery/figure-11.png" width="41%" alt="Paper figure preview 11">
+</p>
+
 ## Credits and license
 
 The first two gallery images reproduce Figures 2 and 3 from *Learning Segmentation from Point Trajectories* by Laurynas Karazija, Iro Laina, Christian Rupprecht, and Andrea Vedaldi, with the captions cropped and a blur applied to the full images. [Paper](https://arxiv.org/abs/2501.12392) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-The authors supplied the final two figures for display. The code and documentation are available under the [MIT License](LICENSE).
+The authors supplied the third and fourth figures for display. The code and documentation are available under the [MIT License](LICENSE).
