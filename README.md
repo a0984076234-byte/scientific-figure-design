@@ -52,7 +52,7 @@ npm run figure -- render examples/mask-loss/figure.json --out build
 
 ![双分支训练流程，箭头连接不同阶段的输入、比较和更新](examples/gallery/training-workflow.png)
 
-后两图由作者提供，仅供展示，影像及部分标注已作局部处理。图集图片的权利归各自权利人，仓库 MIT 许可证适用于工具代码与使用说明。
+四张展示图均由原图整幅轻微模糊处理。后两图由作者提供，仅供展示。图集图片的权利归各自权利人，仓库 MIT 许可证适用于工具代码与使用说明。
 
 ## 在 Codex 中用自然语言
 

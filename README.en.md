@@ -52,7 +52,7 @@ The two reference figures are Figures 2 and 3 from *Learning Segmentation from P
 
 ![Two training branches with arrows tracing comparisons and updates](examples/gallery/training-workflow.png)
 
-The authors supplied the last two figures for display with local edits to the imagery and selected labels. Gallery images retain their respective rights. The repository's MIT license covers the tool and its usage documentation.
+All four previews use a light blur across the full original image. The authors supplied the last two figures for display. Gallery images retain their respective rights. The repository's MIT license covers the tool and its usage documentation.
 
 ## Use the skill
 
