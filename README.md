@@ -103,8 +103,6 @@ npm run figure -- doctor
 
 ![双分支训练流程，箭头连接不同阶段的输入、比较和更新](examples/gallery/training-workflow.png)
 
-## 署名与许可
+## 许可
 
-展示区前两幅图节选自 Laurynas Karazija、Iro Laina、Christian Rupprecht 和 Andrea Vedaldi 的 *Learning Segmentation from Point Trajectories*（原文图 2、图 3），已裁去图注并做整图模糊处理。[论文](https://arxiv.org/abs/2501.12392) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
-后两幅图由作者提供，仅供展示。工具代码与使用说明采用 [MIT 许可证](LICENSE)。
+工具代码与使用说明采用 [MIT 许可证](LICENSE)。
