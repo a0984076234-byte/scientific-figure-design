@@ -32,6 +32,28 @@ On Linux, install missing browser dependencies with `npx playwright install --wi
 | Export a self-contained SVG to PDF | `npm run figure -- svg-pdf figure.svg --out build/figure.pdf` |
 | Create a native Visio drawing and PDF on Windows | `npm.cmd run figure -- visio examples/mask-loss/figure.json --out build/visio` |
 
+## Paper figure gallery
+
+**Method overview.** Three parallel paths lead from a video input to the outputs used in the losses.
+
+![Overview with optical flow, segmentation, and point trajectories arranged in parallel](examples/gallery/overview-reference.png)
+
+**Experimental analysis.** Three panels share a horizontal axis so readers can compare how the loss varies across settings.
+
+![Three adjacent curve plots with an example input on the left](examples/gallery/experiment-reference.png)
+
+The two reference figures are Figures 2 and 3 from *Learning Segmentation from Point Trajectories* by Laurynas Karazija, Iro Laina, Christian Rupprecht, and Andrea Vedaldi. [Paper](https://arxiv.org/abs/2501.12392) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+**Motivation.** Each of the two panels traces how an error in one task affects the other.
+
+![Two-way error diagram with local contours and point annotations](examples/gallery/motivation.png)
+
+**Training workflow.** Each path identifies the frozen branch, the objects being compared, and the direction of the update.
+
+![Two training branches with arrows tracing comparisons and updates](examples/gallery/training-workflow.png)
+
+The authors supplied the last two figures for display with local edits to the imagery and selected labels. Gallery images retain their respective rights. The repository's MIT license covers the tool and its usage documentation.
+
 ## Use the skill
 
 Clone the repository to `$HOME/.agents/skills/scientific-figure-design` and run the dependency setup above in that directory. Cite `$scientific-figure-design` in a new Codex session. To try the public edition alongside an installed skill of the same name, clone it into a regular workspace and point the agent to its `SKILL.md`. [Skill entry](SKILL.md) · [Codex skill directories](https://developers.openai.com/codex/skills)
