@@ -6,6 +6,8 @@ Sketch, review, and revise research figures with an agent or a local CLI. A shar
 
 ## Paper figure gallery
 
+The figures are blurred to limit disclosure of unpublished technical details and potentially sensitive information in the images.
+
 ![Overview with optical flow, segmentation, and point trajectories arranged in parallel](examples/gallery/overview-reference.png)
 
 ![Three adjacent curve plots with an example input on the left](examples/gallery/experiment-reference.png)

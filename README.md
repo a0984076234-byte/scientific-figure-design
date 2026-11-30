@@ -6,6 +6,8 @@
 
 ## 论文图展示
 
+展示图经模糊处理，以减少未公开研究的技术细节和图中潜在隐私信息的披露。
+
 ![方法总览，光流、分割和点轨迹分支从左至右展开](examples/gallery/overview-reference.png)
 
 ![三幅实验曲线并排展示，左侧给出示例输入](examples/gallery/experiment-reference.png)
