@@ -6,25 +6,13 @@
 
 ## 论文图展示
 
-**方法总览** · 沿着三条并行路径，可以从输入视频读到各自的输出与损失。
-
 ![方法总览，光流、分割和点轨迹分支从左至右展开](examples/gallery/overview-reference.png)
-
-**实验分析** · 三联图共用横轴，展示不同实验设置下损失曲线的变化。
 
 ![三幅实验曲线并排展示，左侧给出示例输入](examples/gallery/experiment-reference.png)
 
-以上两图来自 Laurynas Karazija、Iro Laina、Christian Rupprecht 和 Andrea Vedaldi 的 *Learning Segmentation from Point Trajectories*，分别为图 2 和图 3。[论文](https://arxiv.org/abs/2501.12392) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
-**动机图** · 上下两个局部示例分别说明误差如何传到另一个任务。
-
 ![双向关系动机图，上下两组轮廓与点标记展示误差传播](examples/gallery/motivation.png)
 
-**训练流程** · 上下两条路径分别标出冻结分支、比较对象与更新方向。
-
 ![双分支训练流程，箭头连接不同阶段的输入、比较和更新](examples/gallery/training-workflow.png)
-
-后两图由作者提供，仅供展示。图集图片的权利归各自权利人，仓库 MIT 许可证适用于工具代码与使用说明。
 
 ## 命令行入门
 
@@ -70,4 +58,8 @@ npm run figure -- render examples/mask-loss/figure.json --out build
 
 `check` 会指出缺失的损失输入、失效的节点引用和指向冻结节点的更新。正文与图的一致性、实际栏宽可读性和改图后的回退检查依赖审图材料。`npm test` 跑核心检查；安装 Chromium 后用 `npm run test:integration` 跑 SVG/PDF 导出测试。[图稿定义与导出](references/draw.md) · [审图量表](references/review.md)
 
-[MIT 许可证](LICENSE)
+## 署名与许可
+
+展示区前两幅图节选自 Laurynas Karazija、Iro Laina、Christian Rupprecht 和 Andrea Vedaldi 的 *Learning Segmentation from Point Trajectories*（原文图 2、图 3），已裁去图注。[论文](https://arxiv.org/abs/2501.12392) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+后两幅图由作者提供，仅供展示。工具代码与使用说明采用 [MIT 许可证](LICENSE)。
