@@ -103,21 +103,19 @@ The figures are blurred to limit disclosure of unpublished technical details and
 
 ![Two training branches with arrows tracing comparisons and updates](examples/gallery/training-workflow.png)
 
-<p align="center">
-  <img src="examples/gallery/figure-05.png" width="49%" alt="Paper figure preview 5">
-  <img src="examples/gallery/figure-06.png" width="48%" alt="Paper figure preview 6">
-</p>
+![Paper figure preview 5](examples/gallery/figure-05.png)
 
-<p align="center">
-  <img src="examples/gallery/figure-07.png" width="44%" alt="Paper figure preview 7">
-  <img src="examples/gallery/figure-08.png" width="53%" alt="Paper figure preview 8">
-</p>
+![Paper figure preview 6](examples/gallery/figure-06.png)
 
-<p align="center">
-  <img src="examples/gallery/figure-09.png" width="24%" alt="Paper figure preview 9">
-  <img src="examples/gallery/figure-10.png" width="32%" alt="Paper figure preview 10">
-  <img src="examples/gallery/figure-11.png" width="41%" alt="Paper figure preview 11">
-</p>
+![Paper figure preview 7](examples/gallery/figure-07.png)
+
+![Paper figure preview 8](examples/gallery/figure-08.png)
+
+![Paper figure preview 9](examples/gallery/figure-09.png)
+
+![Paper figure preview 10](examples/gallery/figure-10.png)
+
+![Paper figure preview 11](examples/gallery/figure-11.png)
 
 ## Credits and license
 

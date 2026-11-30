@@ -103,21 +103,19 @@ npm run figure -- doctor
 
 ![双分支训练流程，箭头连接不同阶段的输入、比较和更新](examples/gallery/training-workflow.png)
 
-<p align="center">
-  <img src="examples/gallery/figure-05.png" width="49%" alt="论文图预览 5">
-  <img src="examples/gallery/figure-06.png" width="48%" alt="论文图预览 6">
-</p>
+![论文图预览 5](examples/gallery/figure-05.png)
 
-<p align="center">
-  <img src="examples/gallery/figure-07.png" width="44%" alt="论文图预览 7">
-  <img src="examples/gallery/figure-08.png" width="53%" alt="论文图预览 8">
-</p>
+![论文图预览 6](examples/gallery/figure-06.png)
 
-<p align="center">
-  <img src="examples/gallery/figure-09.png" width="24%" alt="论文图预览 9">
-  <img src="examples/gallery/figure-10.png" width="32%" alt="论文图预览 10">
-  <img src="examples/gallery/figure-11.png" width="41%" alt="论文图预览 11">
-</p>
+![论文图预览 7](examples/gallery/figure-07.png)
+
+![论文图预览 8](examples/gallery/figure-08.png)
+
+![论文图预览 9](examples/gallery/figure-09.png)
+
+![论文图预览 10](examples/gallery/figure-10.png)
+
+![论文图预览 11](examples/gallery/figure-11.png)
 
 ## 许可
 
