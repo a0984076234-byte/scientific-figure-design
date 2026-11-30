@@ -4,7 +4,27 @@
 
 同一份 `figure.json` 可以生成可编辑 SVG、单页 PDF 和原生 Visio 图稿。研究者可以从论文方法段调用 Skill，也可以用终端重复生成图并核对关键关系。
 
-![双输入损失示例，两种掩膜各自进入 Loss，虚线更新仅返回可训练模型](examples/mask-loss/preview.png)
+## 论文图展示
+
+**方法总览** · 沿着三条并行路径，可以从输入视频读到各自的输出与损失。
+
+![方法总览，光流、分割和点轨迹分支从左至右展开](examples/gallery/overview-reference.png)
+
+**实验分析** · 三联图共用横轴，展示不同实验设置下损失曲线的变化。
+
+![三幅实验曲线并排展示，左侧给出示例输入](examples/gallery/experiment-reference.png)
+
+以上两图来自 Laurynas Karazija、Iro Laina、Christian Rupprecht 和 Andrea Vedaldi 的 *Learning Segmentation from Point Trajectories*，分别为图 2 和图 3。[论文](https://arxiv.org/abs/2501.12392) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+**动机图** · 上下两个局部示例分别说明误差如何传到另一个任务。
+
+![双向关系动机图，上下两组轮廓与点标记展示误差传播](examples/gallery/motivation.png)
+
+**训练流程** · 上下两条路径分别标出冻结分支、比较对象与更新方向。
+
+![双分支训练流程，箭头连接不同阶段的输入、比较和更新](examples/gallery/training-workflow.png)
+
+后两图由作者提供，仅供展示。图集图片的权利归各自权利人，仓库 MIT 许可证适用于工具代码与使用说明。
 
 ## 命令行入门
 
@@ -31,28 +51,6 @@ npm run figure -- render examples/mask-loss/figure.json --out build
 | 从图稿定义生成 SVG/PDF | `npm run figure -- render figure.json --out build/figure1` |
 | 从已有的自包含 SVG 生成 PDF | `npm run figure -- svg-pdf figure.svg --out build/figure.pdf` |
 | 在 Windows 生成原生 Visio 图和 PDF | `npm.cmd run figure -- visio examples/mask-loss/figure.json --out build/visio` |
-
-## 论文图展示
-
-**方法总览** · 沿着三条并行路径，可以从输入视频读到各自的输出与损失。
-
-![方法总览，光流、分割和点轨迹分支从左至右展开](examples/gallery/overview-reference.png)
-
-**实验分析** · 三联图共用横轴，展示不同实验设置下损失曲线的变化。
-
-![三幅实验曲线并排展示，左侧给出示例输入](examples/gallery/experiment-reference.png)
-
-以上两图来自 Laurynas Karazija、Iro Laina、Christian Rupprecht 和 Andrea Vedaldi 的 *Learning Segmentation from Point Trajectories*，分别为图 2 和图 3。[论文](https://arxiv.org/abs/2501.12392) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-
-**动机图** · 上下两个局部示例分别说明误差如何传到另一个任务。
-
-![双向关系动机图，上下两组轮廓与点标记展示误差传播](examples/gallery/motivation.png)
-
-**训练流程** · 上下两条路径分别标出冻结分支、比较对象与更新方向。
-
-![双分支训练流程，箭头连接不同阶段的输入、比较和更新](examples/gallery/training-workflow.png)
-
-四张展示图均由原图整幅轻微模糊处理。后两图由作者提供，仅供展示。图集图片的权利归各自权利人，仓库 MIT 许可证适用于工具代码与使用说明。
 
 ## 在 Codex 中用自然语言
 
