@@ -4,39 +4,52 @@
 
 Turn a method excerpt, an equation, or experimental data into a figure that readers can follow and collaborators can still edit. **Scientific Figure Design** includes a **Codex skill** for drawing, reviewing, and revising paper figures, and a **standalone CLI** for checking and exporting structured diagrams.
 
-## Why it works this way
+## How the skill designs and reviews figures
 
-A loss might compare two masks, but an arrow drawn from one mask to the other suggests that one produces the other. Clean alignment and legible type won't catch that mistake. The figure has to describe the same computation as the paper.
+A paper figure needs to tell readers **where to look first, how its elements are related, and what evidence supports the claim**. The skill settles those questions before arranging or exporting the figure, so a change in layout or format does not quietly change its meaning.
 
-The skill works in three passes:
+### 1. Decide what question the figure answers
 
-1. **Decide what the reader needs to understand.** A motivation figure shows a failure and its consequence. A method diagram lets the reader trace one sample or one update. An experiment figure makes the comparison, units, and source data identifiable.
-2. **Check each relationship against the source.** Separate data flow, comparisons, and parameter updates. A frozen branch can still supply a forward output without receiving an update in the depicted step. Distinguish schematics and proposals from measured results.
-3. **Inspect the actual output.** Read the exported PDF at the intended column width to check text, arrowheads, and label placement. When revising, save a new version and compare the regions that were supposed to stay unchanged.
+Write one sentence about what readers should be able to explain after seeing the figure. Use it to decide what belongs on the main reading path and what can stay in the caption or manuscript.
 
-For node-and-arrow diagrams, the CLI uses one [`figure.json`](examples/mask-loss/figure.json) for nodes, labels, arrows, ports, and checks. SVG, PDF, and native Visio drawings on Windows are exported from that definition, so the same connections do not have to be redrawn in several formats. For complex plots or image-heavy panels, keep the source in your plotting or illustration tool and use the skill to review the result. The CLI can also export an existing self-contained SVG to PDF.
+| Figure type | Question the reader should be able to answer |
+|---|---|
+| Motivation | Where does the problem occur, what can we observe, and why does it matter? |
+| Method | What goes in, what happens to it, and where does the result go? |
+| Mechanism | What interacts, what changes as a result, and is that change observed or proposed? |
+| Experiment | What is being compared, under which conditions, and where do the measurements come from? |
+
+### 2. Trace each key relationship to a source
+
+For every important arrow, record **where it starts, what it carries, and where it ends**, along with the relevant text, equation, or data. Follow the actual order of a transformation. Give each item being compared its own path to the comparison. Use a dashed arrow and a short label to distinguish an update from the main flow, and mark what receives the update and when. Label schematics, proposals, and measurements separately. An arrow showing sequence should not imply causation on its own. [Scientific relationships and evidence](references/relations.md)
+
+### 3. Lay out the figure in the order it should be read
+
+Make the entry point and the main path easy to find. Align parallel steps or panels, place labels next to what they describe, and make clear which shape or connection point each arrow reaches. Use color to help readers group information, with text, line styles, or position carrying important distinctions too. Preserve the proportions of source images; for a matched comparison, keep the field of view and display scale consistent. [Drawing and export](references/draw.md)
+
+### 4. Review misleading content before visual polish
+
+Read for the main claim, then trace the key relationships, then **open the exported PDF at its intended column width**. Check text, arrowheads, label placement, and overlaps. For experiment figures, trace the numbers back to their source, check which samples they summarize, and verify what the error bars mean.
+
+Each finding should give a location, a consequence, the smallest useful fix, and how to verify it. A confirmed reversal of a relationship or a schematic presented as measured data must be corrected regardless of the layout score. If only the figure is available, review what is visible and mark agreement with the manuscript as unverified. [Review rubric](references/review.md)
+
+### 5. Keep the figure editable and the revision reviewable
+
+Deliver the editable source together with the final PDF. Before revising, agree on the baseline and what may change. Save a separate version, then check both the requested changes and the regions that should stay the same. A drawing brief should stand on its own: include the claim, source material, exact labels, connections, what to preserve, and what the final check should confirm. [Revision checks](references/review.md#按意见改图) · [Prompt guide](references/prompt.md)
 
 ## What the skill includes
 
 [`SKILL.md`](SKILL.md) routes each request to the relevant workflow:
 
-| Example request | What you get |
+| Workflow | What you get |
 |---|---|
-| “Draw a single-column method figure and give me SVG and PDF.” | Editable SVG, a PDF from the same source, and a check at the target width. [Drawing and export](references/draw.md) |
-| “Review this figure against the equation. Check the loss inputs and the frozen branch.” | A read-only review by default, with P0–P3 findings, locations, consequences, minimal fixes, acceptance checks, and an eight-dimension score with coverage. [Review rubric](references/review.md) |
-| “Change only this arrow in V3 and keep everything else.” | A separate revision checked against the baseline, including regions that should not change. [Revision checks](references/review.md#按意见改图) |
-| “Just write a prompt I can hand to a drawing agent.” | A standalone brief with the scientific claim, source assets, exact labels, arrows, elements to preserve, and acceptance criteria. [Prompt guide](references/prompt.md) |
-| “Give me a method diagram I can keep editing in Visio.” | The shared figure definition, with native `.vsdx` and PDF export in a supported Windows desktop session. The Visio backend is a preview. [Visio guide](references/visio.md) |
+| Draw a figure | Editable SVG, a PDF from the same source, and a check at the target width. |
+| Review without editing | P0–P3 findings, scores across eight dimensions, what could be verified, and a ready-to-use revision brief. |
+| Apply review feedback | A separate revision, with checks of both changed and preserved regions against the baseline. |
+| Write a prompt for another drawing agent | A standalone brief that can be handed off without this conversation. |
+| Generate an editable Visio drawing | A shared figure definition, with native `.vsdx` and PDF export in a supported Windows desktop session. [Visio guide](references/visio.md) |
 
-With only a PDF, the skill can flag visible problems and mark manuscript consistency as unverified. A confirmed error that changes the scientific meaning can block approval regardless of the layout score. [Scientific relationships and evidence](references/relations.md)
-
-## Worked example: two masks, one loss
-
-![Synthetic example: two masks enter Loss separately, and only the trainable model receives an update](examples/mask-loss/preview.png)
-
-1. **Read the method.** `Warped mask` and `Target mask` enter `Loss` independently. Only `Trainable model` receives the update; the frozen teacher still supplies `Target mask`. [Method excerpt](examples/mask-loss/method.md)
-2. **Declare what must hold.** In `figure.json`, `lossInputs` lists the two operands and `updateTargets` lists the only update recipient. Reroute `Warped mask → Loss` to `Target mask`, and `check` will report `Warped mask` missing from `Loss` and exit with a non-zero status. [Figure definition](examples/mask-loss/figure.json)
-3. **Review the export.** A passing check means the diagram definition satisfies the declared rules. Compare those rules with the paper, then open the exported PDF to make sure the intended relationships are readable.
+For node-and-arrow diagrams, the CLI stores positions, labels, connections, and checks in one `figure.json`. The SVG, PDF, and native Windows Visio exports share that definition, so the connections do not have to be maintained separately. For complex plots or image-heavy panels, keep the editable source in your preferred plotting or illustration tool and use the skill to review the figure.
 
 ## Use the skill in Codex
 
@@ -54,11 +67,9 @@ cd scientific-figure-design
 npm ci
 npx playwright install --only-shell chromium
 npm run figure -- doctor
-npm run figure -- check examples/mask-loss/figure.json
-npm run figure -- render examples/mask-loss/figure.json --out build
 ```
 
-Open `build/mask-loss.svg` and `build/mask-loss.pdf`. The one-page example measures 246 × 120 pt and contains five nodes, five arrows, and six labels.
+Use the commands below with your own `figure.json`, or run the bundled test drawing from the [export guide](references/draw.md#生成与交付).
 
 On Linux, install missing browser dependencies with `npx playwright install --with-deps --only-shell chromium`. To use an existing Chrome, set `FIGURE_CHROME` to its executable path. Add `--svg-only` to `render` to export without a browser. Use a new output directory or filename to keep an earlier export.
 
@@ -68,15 +79,15 @@ On Linux, install missing browser dependencies with `npx playwright install --wi
 | Check references and declared relationships | `npm run figure -- check figure.json` |
 | Export from a figure definition | `npm run figure -- render figure.json --out build/figure1` |
 | Export a self-contained SVG to PDF | `npm run figure -- svg-pdf figure.svg --out build/figure.pdf` |
-| Create a native Visio drawing and PDF on Windows | `npm.cmd run figure -- visio examples/mask-loss/figure.json --out build/visio` |
+| Create a native Visio drawing and PDF on Windows | `npm.cmd run figure -- visio figure.json --out build/visio` |
 
 ## Native Visio on Windows
 
-Install and activate [Visio desktop](https://support.microsoft.com/en-us/office/install-visio-or-access-visio-for-the-web-f98f21e3-aa02-4827-9167-ddab5b025710) with an eligible license. Open it once to finish setup. Run the quickstart from Windows PowerShell with `npm.cmd` and `npx.cmd`, then run the `visio` command. Open `build/visio/mask-loss.vsdx`, edit a label, and move `Loss` to inspect its glued connectors. Open `build/visio/mask-loss-visio.pdf` to check the exported page and visual relationships. The Visio backend is a preview pending verification in a licensed desktop session. [Windows verification checklist](references/visio.md)
+Install and activate [Visio desktop](https://support.microsoft.com/en-us/office/install-visio-or-access-visio-for-the-web-f98f21e3-aa02-4827-9167-ddab5b025710) with an eligible license. Open it once to finish setup. Use `npm.cmd` and `npx.cmd` in Windows PowerShell, then run the `visio` command above. In the exported `.vsdx`, edit a label and move a shape to check that its connectors stay attached. Open the accompanying PDF to inspect the page and connections. The Visio backend is a preview pending verification in a licensed desktop session. [Windows verification checklist](references/visio.md)
 
 ## Checks and tests
 
-`check` validates node references, ports, page bounds, updates to frozen nodes, and any explicitly declared loss inputs and update targets. It doesn't read the paper or judge the visual layout. [Schema](schema/figure.schema.json) · [Figure definition and export](references/draw.md)
+`check` validates the figure's structure and declared relationships, including connection endpoints, page bounds, comparison inputs, and update targets. A passing check means the definition satisfies those rules. Check the manuscript for accuracy and the final PDF for readability. [Schema](schema/figure.schema.json) · [Figure definition and export](references/draw.md)
 
 Run `npm test` for core checks and, with Chromium installed, `npm run test:integration` for SVG/PDF export tests. CI runs the quickstart on Linux, macOS, and Windows. The Windows job checks PowerShell syntax but does not run Visio desktop. [CI workflow](.github/workflows/ci.yml)
 
