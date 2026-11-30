@@ -60,6 +60,6 @@ The CLI checks references and declared inputs and update targets. Review the ren
 
 ## Credits and license
 
-The first two gallery images reproduce Figures 2 and 3 from *Learning Segmentation from Point Trajectories* by Laurynas Karazija, Iro Laina, Christian Rupprecht, and Andrea Vedaldi, with the captions cropped. [Paper](https://arxiv.org/abs/2501.12392) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+The first two gallery images reproduce Figures 2 and 3 from *Learning Segmentation from Point Trajectories* by Laurynas Karazija, Iro Laina, Christian Rupprecht, and Andrea Vedaldi, with the captions cropped and a blur applied to the full images. [Paper](https://arxiv.org/abs/2501.12392) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 The authors supplied the final two figures for display. The code and documentation are available under the [MIT License](LICENSE).
