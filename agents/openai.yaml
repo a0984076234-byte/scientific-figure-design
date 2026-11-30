@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研绘图与审图"
+  short_description: "绘制可编辑论文图，编写绘图提示词，审查科学关系与版本差异"
+  default_prompt: "用 $scientific-figure-design 从这段方法画图，核对损失输入和参数更新方向。"

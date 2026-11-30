@@ -1,0 +1,57 @@
+name: Figure CLI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quickstart:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps --only-shell chromium
+      - if: runner.os != 'Linux'
+        run: npx playwright install --only-shell chromium
+      - name: Run the quickstart
+        run: |
+          npm run figure -- doctor
+          npm run figure -- check examples/mask-loss/figure.json
+          npm run figure -- render examples/mask-loss/figure.json --out build
+          npm run test:integration
+      - if: runner.os == 'Windows'
+        name: Parse the Visio adapter in Windows PowerShell
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          $path = (Resolve-Path scripts/visio.ps1).Path
+          $null = [System.Management.Automation.Language.Parser]::ParseFile($path, [ref] $tokens, [ref] $errors)
+          if ($errors.Count) { throw ($errors | Out-String) }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: quickstart-${{ runner.os }}
+          path: |
+            build/mask-loss.svg
+            build/mask-loss.pdf
+          if-no-files-found: error

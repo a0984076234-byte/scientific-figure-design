@@ -1,0 +1,19 @@
+{
+  "name": "scientific-figure-design",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Design and review scientific figures. Render one figure model to editable SVG, PDF, and native Visio shapes.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "figure": "node scripts/figure.mjs",
+    "test": "node --test test/core.test.mjs",
+    "test:integration": "node --test test/integration.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "pdf-lib": "1.17.1",
+    "playwright": "1.65.1"
+  }
+}

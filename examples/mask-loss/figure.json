@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure.schema.json",
+  "version": 1,
+  "id": "mask-loss",
+  "title": "Dual-input mask loss",
+  "description": "Schematic of one training step. Solid arrows carry outputs and loss operands. The dashed arrow denotes a parameter update.",
+  "page": { "width": 246, "height": 120 },
+  "nodes": [
+    { "id": "trainable", "kind": "trainable", "label": "Trainable model", "x": 8, "y": 28, "width": 78, "height": 28 },
+    { "id": "teacher", "kind": "frozen", "label": "Frozen teacher", "x": 8, "y": 82, "width": 78, "height": 28 },
+    { "id": "warped", "kind": "data", "label": "Warped mask", "x": 100, "y": 28, "width": 64, "height": 28 },
+    { "id": "target", "kind": "data", "label": "Target mask", "x": 100, "y": 82, "width": 64, "height": 28 },
+    { "id": "loss", "kind": "loss", "label": "Loss", "x": 184, "y": 55, "width": 48, "height": 28 }
+  ],
+  "edges": [
+    { "id": "warp-output", "kind": "flow", "from": { "node": "trainable", "port": "right" }, "to": { "node": "warped", "port": "left" } },
+    { "id": "teacher-output", "kind": "flow", "from": { "node": "teacher", "port": "right" }, "to": { "node": "target", "port": "left" } },
+    { "id": "warped-input", "kind": "compare", "from": { "node": "warped", "port": "right" }, "to": { "node": "loss", "port": "top" }, "via": [{ "x": 208, "y": 42 }] },
+    { "id": "target-input", "kind": "compare", "from": { "node": "target", "port": "right" }, "to": { "node": "loss", "port": "bottom" }, "via": [{ "x": 208, "y": 96 }] },
+    {
+      "id": "parameter-update",
+      "kind": "update",
+      "from": { "node": "loss", "port": "right" },
+      "to": { "node": "trainable", "port": "top" },
+      "via": [{ "x": 239, "y": 69 }, { "x": 239, "y": 14 }, { "x": 47, "y": 14 }],
+      "label": { "text": "Parameter update", "x": 139, "y": 7 }
+    }
+  ],
+  "assertions": {
+    "lossInputs": [{ "loss": "loss", "sources": ["warped", "target"] }],
+    "updateTargets": [{ "from": "loss", "targets": ["trainable"] }]
+  }
+}
