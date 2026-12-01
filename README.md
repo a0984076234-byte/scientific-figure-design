@@ -62,7 +62,7 @@
 安装 Node.js 22 或以上，然后克隆仓库。[Node.js 下载](https://nodejs.org/)
 
 ```sh
-git clone https://github.com/a0984076234-byte/scientific-figure-design.git
+git clone https://github.com/Faker-Yu/scientific-figure-design.git
 cd scientific-figure-design
 npm ci
 npx playwright install --only-shell chromium

@@ -62,7 +62,7 @@ If you already have a skill with the same name, try this edition from a regular 
 Install Node.js 22 or later, then clone the repository. [Node.js downloads](https://nodejs.org/)
 
 ```sh
-git clone https://github.com/a0984076234-byte/scientific-figure-design.git
+git clone https://github.com/Faker-Yu/scientific-figure-design.git
 cd scientific-figure-design
 npm ci
 npx playwright install --only-shell chromium
